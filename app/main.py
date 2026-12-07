@@ -4,14 +4,13 @@ import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from app.database import Base, SessionLocal, engine, migrate_doctor_schema
+from app.database import Base, SessionLocal, engine
 from app.routers import auth, availability, bookings, services
 from app.seed import seed_database
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    migrate_doctor_schema(engine)
     Base.metadata.create_all(bind=engine)
     db = SessionLocal()
     try:
@@ -49,3 +48,7 @@ app.include_router(bookings.router)
 @app.get('/api/health')
 def health():
     return {'status': 'ok'}
+
+@app.get('/')
+def home():
+    return {"details": "Everything is good"}

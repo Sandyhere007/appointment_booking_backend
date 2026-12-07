@@ -238,15 +238,15 @@ Create a static-site deployment from the same repository:
 |---|---|
 | Build command | `npm ci && npm run build` |
 | Publish directory | `frontend/dist` |
-| `VITE_API_URL` | Backend origin, e.g. `https://your-api.example.com` |
+| `API_URL` | Backend origin, e.g. `https://your-api.example.com` |
 
-Set `VITE_API_URL` before building/redeploying the frontend. It must be the backend origin only (no `/api` suffix); the app adds its `/api/...` routes. Set the backend's `FRONTEND_ORIGINS` to the exact frontend origin, including `https://` and excluding any path. If your frontend host provides changing preview URLs, add the specific preview origins you intend to use as comma-separated values.
+Set `API_URL` before building/redeploying the frontend. It must be the backend origin only (no `/api` suffix); the app adds its `/api/...` routes. Set the backend's `FRONTEND_ORIGINS` to the exact frontend origin, including `https://` and excluding any path. If your frontend host provides changing preview URLs, add the specific preview origins you intend to use as comma-separated values.
 
 ### 3. Verify the deployment
 
 Open the frontend URL, sign in with a seeded demo account or register a user, and check that services and bookings load. Also verify the backend's `/api/health` endpoint directly. Configure HTTPS on both services before using real accounts.
 
-For local development, leave `VITE_API_URL` unset: Vite proxies `/api` requests to `http://127.0.0.1:8000`.
+For local development, leave `API_URL` unset: Vite proxies `/api` requests to `http://127.0.0.1:8000`.
 
 ## Demo Accounts
 
